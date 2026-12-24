@@ -56,6 +56,7 @@ an agentic, multi-agent grievance redressal system for a Maharashtra district (N
 | 23 Dec 2026 | Build **Nivaran AI** (HackFusion PRD) using **Mitra's UX pattern** (voice orb, live pipeline panel, role screens) | The hackathon judges our PRD; Mitra shows a proven, impressive interaction model |
 | 23 Dec 2026 | **PRD stack in Docker**: FastAPI + LangGraph + Postgres/pgvector + Redis + Next.js, started with `docker compose up` | Matches the PRD; runs the same on any laptop or Antigravity |
 | 23 Dec 2026 | **Local folder only** (no GitHub for now) | Team's choice; move by copying the folder |
+| 24 Dec 2026 | **Private GitHub repo** https://github.com/Hemanth123-gen/nivaran-ai (branch `main`) | User asked to put it on GitHub; private because the product handles government grievance data. Supersedes "local folder only" |
 | 23 Dec 2026 | **AI provider keys: pending** (team is deciding) | Every AI call goes through one provider layer with a free rule-based fallback, so work is never blocked. Candidates: Gemini, Sarvam, Claude, OpenAI |
 | 23 Dec 2026 | Use sakala-poc **only as a pattern reference**; copy no code or data from it | Its README says it is private and contains masked real iPGRS grievance data. Our data comes only from the HackFusion CSVs |
 
@@ -133,7 +134,7 @@ nivaran-ai/
 
 | Step | Work | Status |
 |---|---|---|
-| 0 | Project folder and this log (local git not set up yet) | Done |
+| 0 | Project folder and this log; git + private GitHub repo (24 Dec) | Done |
 | 1 | Docker skeleton: db (Postgres + pgvector), redis, api (health), web (placeholder); `.env.example` | Done (23 Dec) |
 | 2 | Data: download the 3 CSVs, schema + migrations, seed loader (embeddings moved to step 5) | Done (23 Dec) |
 | 3 | Grievance API (PRD section 13), 403 guard, hash-chained audit log, outbox | Done (23 Dec) |
@@ -163,6 +164,15 @@ nivaran-ai/
 ## 7. How to run (will be filled in as steps finish)
 
 Prerequisites: Docker Desktop, Git. Node and Python are only needed for running parts outside Docker.
+
+On another laptop, first get the code (the repo is private: the owner adds collaborators on GitHub):
+
+```powershell
+git clone https://github.com/Hemanth123-gen/nivaran-ai.git
+cd nivaran-ai
+```
+
+Then, from the project folder:
 
 ```powershell
 cd C:\Users\gener\Documents\projects\nivaran-ai
@@ -456,3 +466,10 @@ Then step 11 (demo data, 3 scenarios, demo reset, final log).
   Docker Desktop removed all containers during a pause (volumes and data were kept); `docker compose up -d` restored
   everything. Checked in the browser: staff pages redirect to sign-in, password + code works, a guessed reference shows
   nothing, anonymous filing gives a working private link. 68 tests pass.
+
+### 24 Dec 2026 — session 1 continued
+
+- Wrote the 4-page tech stack document (Claude Doc + `Documents\Nivaran AI - Tech stack.pdf`).
+- Put the project under git and pushed it to the private repo https://github.com/Hemanth123-gen/nivaran-ai
+  (88 files; no `.env`, build output or keys; `.gitattributes` keeps LF line endings for the Linux containers).
+  Rule stays: commit and push only when the team asks.
